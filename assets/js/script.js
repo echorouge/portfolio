@@ -4,7 +4,7 @@ const languageNames = { fr: 'Français', en: 'English' };
 const skills = ['Java', 'JavaScript', 'TypeScript', 'Python', 'C++', 'C#', 'HTML', 'CSS', 'Svelte', 'SQL'];
 const projects = [
   { name: 'Bloodline AntiCheat', fr: 'Plugin Minecraft orienté vers la détection et la prévention de la triche.', en: 'Minecraft plugin focused on detecting and preventing cheating.', uses: ['Java', 'JavaScript', 'TypeScript'] },
-  { name: 'Echo-Rouge', fr: 'Projet autour de l’hébergement et du développement.', en: 'A project about hosting and development.', uses: [] },
+  { name: 'JFT (JustFastTeam)', fr: 'Équipe de développement dédiée à la création de projets et d’outils numériques.', en: 'A development team focused on building digital projects and tools.', uses: [] },
   { name: 'SkullSMP', fr: 'Un ancien projet Minecraft.', en: 'An old Minecraft project.', uses: [] },
   { name: 'Bot Discord Python', fr: 'Un bot Discord développé en Python.', en: 'A Discord bot built in Python.', uses: ['Python'] },
   { name: 'Bot Discord JavaScript', fr: 'Un bot Discord développé en JavaScript.', en: 'A Discord bot built in JavaScript.', uses: ['JavaScript'] }
