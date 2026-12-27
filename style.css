@@ -42,3 +42,9 @@ footer{border-top:1px solid var(--deep);padding-block:2rem;color:var(--muted);fo
 .footer-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}.footer-grid p:last-child{text-align:right}
 @media(max-width:560px){.footer-grid{grid-template-columns:1fr;justify-items:center}}
 .consent{position:fixed;bottom:1rem;left:1rem;right:1rem;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem;padding:1rem;background:#000;border:1px solid var(--deep);border-radius:10px;font-size:.9rem}.consent[hidden]{display:none}
+/* Barre de défilement : une fine ligne violette, sans flèches. */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:4px}
+::-webkit-scrollbar-button{display:none}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:var(--violet) #000}}
