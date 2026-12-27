@@ -87,6 +87,7 @@ body {
     background: #000;
     color: #fff;
     font: 400 1rem/1.7 Inter, sans-serif;
+    animation: page-enter 600ms ease-out both;
 }
 
 h1,
@@ -115,6 +116,7 @@ h3 {
 a {
     color: inherit;
     text-underline-offset: .25em;
+    transition: color 200ms ease, opacity 200ms ease;
 }
 
 a:hover {
@@ -154,6 +156,7 @@ header {
     z-index: 10;
     background: #000;
     border-bottom: 1px solid var(--deep);
+    transition: border-color 200ms ease;
 }
 
 header nav {
@@ -178,6 +181,20 @@ button {
     border-radius: 6px;
     padding: .35rem .7rem;
     cursor: pointer;
+    transition:
+        color 200ms ease,
+        background-color 200ms ease,
+        border-color 200ms ease,
+        transform 200ms ease;
+}
+
+button:hover {
+    border-color: var(--violet);
+    background-color: rgba(167, 139, 250, .1);
+}
+
+button:active {
+    transform: scale(.96);
 }
 
 button[aria-pressed=true] {
@@ -224,8 +241,6 @@ article small {
     color: var(--muted);
 }
 
-/* Project cards hover */
-
 #project-list article {
     transition:
         transform 200ms ease,
@@ -235,10 +250,10 @@ article small {
 }
 
 #project-list article:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     background-color: #1c1c28;
     border-color: var(--violet);
-    box-shadow: 0 8px 25px rgba(91, 63, 196, .15);
+    box-shadow: 0 8px 25px rgba(91, 63, 196, .18);
 }
 
 #skills {
@@ -267,6 +282,11 @@ article small {
     margin-block: 1rem;
     font: 700 clamp(1.2rem, 5vw, 2rem) var(--display);
     overflow-wrap: anywhere;
+    transition: color 200ms ease, opacity 200ms ease;
+}
+
+.email:hover {
+    opacity: .8;
 }
 
 footer {
@@ -309,8 +329,6 @@ footer {
     display: none;
 }
 
-/* Scrollbar */
-
 ::-webkit-scrollbar {
     width: 4px;
     height: 4px;
@@ -336,7 +354,17 @@ footer {
     }
 }
 
-/* Responsive */
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 @media (max-width: 760px) {
     #menu-button {
@@ -366,18 +394,13 @@ footer {
     }
 }
 
-/* Reduced motion */
-
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    #project-list article {
-        transition: none;
-    }
-
-    #project-list article:hover {
-        transform: none;
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
