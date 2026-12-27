@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>echo-rouge</title>
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header><nav class="container">
+    <a href="#accueil">echo_rouge</a>
+    <button id="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#accueil" data-en="Home">Accueil</a></li>
+      <li><a href="#projets" data-en="Projects">Projets</a></li>
+      <li><a href="#competences" data-en="Skills">Compétences</a></li>
+      <li><a href="#contact" data-en="Contact">Contact</a></li>
+    </ul>
+    <div id="languages"></div>
+  </nav></header>
+  <main class="container">
+    <section id="accueil">
+      <h1>echo_rouge</h1>
+      <p class="muted" data-en="Independent developer. Minecraft, hosting and code.">Développeur indépendant. Minecraft, hébergement et code.</p>
+    </section>
+    <section id="projets">
+      <h2 data-en="Projects">Projets</h2>
+      <div id="filters" class="filters"></div>
+      <div id="project-list" class="frame" aria-live="polite"></div>
+    </section>
+    <section id="competences">
+      <h2 data-en="Skills">Compétences</h2>
+      <ul id="skills"></ul>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="muted" data-en="Want to talk about a project? Email me.">Pour me parler d’un projet, écris-moi.</p>
+      <a class="email" href="mailto:contact@echo-rouge.com">contact@echo-rouge.com</a>
+    </section>
+  </main>
+  <footer><div class="container footer-grid">
+    <ul><li>Discord</li><li>GitHub</li><li><a href="../privacy.html" data-en="Privacy">Confidentialité</a></li></ul>
+    <p>© <span id="year"></span> echo_rouge</p>
+    <p data-en="Age: 14">Âge : 14 ans</p>
+  </div></footer>
+  <div id="consent" class="consent" role="region" aria-label="Cookies" hidden>
+    <p data-en="If you accept, your IP address is sent to country.is to pick the language, and your choice is remembered.">Si vous acceptez, votre adresse IP est envoyée à country.is pour choisir la langue, et votre choix est mémorisé.</p>
+    <button id="accept" data-en="Accept">Accepter</button>
+    <button id="refuse" data-en="Refuse">Refuser</button>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

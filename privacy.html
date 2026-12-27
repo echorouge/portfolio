@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>echo-rouge</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container"><section id="content"></section></main>
+  <script>
+    const texts = {"fr": ["Confidentialité", "Le créateur de ce site n’a pas publié son vrai nom ni son prénom. Il se présente sous le pseudonyme echo_rouge.", "Sans votre accord, votre adresse IP n’est pas envoyée à country.is.", "Si vous acceptez, elle est envoyée à ce service externe pour connaître votre pays et choisir la langue. Ce site ne la sauvegarde pas.", "Seuls votre réponse et, si vous acceptez, votre langue sont gardés dans votre navigateur.", "Comme tout site, l’hébergeur peut enregistrer des données techniques, dont l’adresse IP.", "Contact :", "Effacer mon choix", "Retour à l’accueil"], "en": ["Privacy", "The creator of this site has not published their real first or last name. They go by the pseudonym echo_rouge.", "Without your consent, your IP address is not sent to country.is.", "If you accept, it is sent to this external service to find your country and pick the language. This site does not save it.", "Only your answer and, if you accept, your language are kept in your browser.", "As with any website, the hosting provider may log technical data, including the IP address.", "Contact:", "Reset my choice", "Back to home"], "tr": ["Gizlilik", "Bu sitenin yapımcısı gerçek adını ve soyadını yayımlamamıştır. echo_rouge takma adını kullanır.", "Onayınız olmadan IP adresiniz country.is’e gönderilmez.", "Kabul ederseniz, ülkenizi belirlemek ve dili seçmek için bu harici hizmete gönderilir. Bu site IP adresinizi kaydetmez.", "Tarayıcınızda yalnızca yanıtınız ve kabul ederseniz diliniz saklanır.", "Her sitede olduğu gibi, barındırma sağlayıcısı IP adresi dahil teknik verileri kaydedebilir.", "İletişim:", "Seçimimi sil", "Ana sayfaya dön"], "de": ["Datenschutz", "Der Ersteller dieser Website hat seinen echten Vor- und Nachnamen nicht veröffentlicht. Er tritt unter dem Pseudonym echo_rouge auf.", "Ohne deine Zustimmung wird deine IP-Adresse nicht an country.is gesendet.", "Wenn du zustimmst, wird sie an diesen externen Dienst gesendet, um dein Land und die Sprache zu bestimmen. Diese Website speichert sie nicht.", "Im Browser werden nur deine Antwort und, bei Zustimmung, deine Sprache gespeichert.", "Wie bei jeder Website kann der Hosting-Anbieter technische Daten wie die IP-Adresse protokollieren.", "Kontakt:", "Meine Wahl löschen", "Zurück zur Startseite"]};
+    let language = navigator.language.slice(0, 2);
+    try { language = localStorage.getItem('language') || language; } catch {}
+    if (!texts[language]) language = 'en';
+    document.documentElement.lang = language;
+    const [title, ...rest] = texts[language];
+    const [contact, reset, back] = rest.splice(-3);
+    document.getElementById('content').innerHTML = `<h1>${title}</h1>${rest.map((line) => `<p>${line}</p><br>`).join('')}
+      <p>${contact} <a href="mailto:contact@echo-rouge.com">contact@echo-rouge.com</a></p><br>
+      <button id="reset">${reset}</button> <a href="index.html">${back}</a>`;
+    document.getElementById('reset').addEventListener('click', () => {
+      try { localStorage.removeItem('consent'); localStorage.removeItem('language'); } catch {}
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
