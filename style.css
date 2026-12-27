@@ -346,3 +346,10 @@ footer {
         scrollbar-color: var(--violet) #000
     }
 }
+
+article:hover {
+    transition: 30ms;
+    transform: translateY(-5);
+    background-color: #141414;
+    border-color: #5934e3;
+}
