@@ -517,6 +517,29 @@ footer {
     }
 }
 
+/* Liens centrés, Settings à droite */
+@media (min-width: 761px) {
+    header nav:has(#menu) {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    #menu {
+        grid-column: 2;
+    }
+
+    header .settings {
+        grid-column: 3;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 760px) {
+    #menu {
+        align-items: center;
+    }
+}
+
 /* Hidden archives page */
 .archive-nav {
     min-height: 4.5rem;
