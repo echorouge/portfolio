@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archives — echo_rouge</title>
+  <meta name="description" content="Une petite archive cachée d'echo_rouge.">
+  <meta name="theme-color" content="#5b3fc4">
+  <link rel="icon" type="image/png" href="../assets/images/icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="archive-page">
+  <div class="cinema-bars" aria-hidden="true">
+    <div class="cinema-bar cinema-bar-top"><span>ECHO_ROUGE</span><span>ARCHIVE 001</span></div>
+    <div class="cinema-bar cinema-bar-bottom"><span>UN FRAGMENT DU PASSÉ</span><span>END OF TRANSMISSION</span></div>
+  </div>
+  <header>
+    <nav class="container archive-nav">
+      <a href="/">echo_rouge</a>
+      <a href="/">← Retour au site</a>
+    </nav>
+  </header>
+
+  <main class="container archive-main">
+    <p class="archive-label">ARCHIVES / 001</p>
+    <h1>Tu as trouvé quelque chose.</h1>
+    <p class="muted">Une petite vidéo laissée ici. Ne cherche pas trop pourquoi.</p>
+
+    <div class="archive-player-controls">
+      <span class="archive-now-playing"><span class="archive-live-dot"></span> LECTURE / ARCHIVE 001</span>
+      <button class="archive-theater-toggle" id="theater-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h6M14 5h6v6M20 17v2h-6M10 19H4v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Mode cinéma
+      </button>
+    </div>
+
+    <div class="archive-video-frame">
+      <div class="archive-video-topbar">
+        <span></span><span></span><span></span>
+        <p>archive_001.mp4</p>
+      </div>
+      <div class="archive-video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/-Ayep_3UV8g"
+          title="Vidéo des archives echo_rouge"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <p class="archive-footnote">FIN DE L'ARCHIVE — ECHO_ROUGE</p>
+  </main>
+  <script>
+    const theaterButton = document.querySelector('#theater-toggle');
+    theaterButton.addEventListener('click', () => {
+      const enabled = document.body.classList.toggle('theater-mode');
+      theaterButton.setAttribute('aria-pressed', String(enabled));
+      theaterButton.querySelector('span')?.remove();
+      theaterButton.lastChild.textContent = enabled ? ' Quitter le mode cinéma' : ' Mode cinéma';
+    });
+  </script>
+</body>
+</html>
