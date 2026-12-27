@@ -52,15 +52,13 @@
 
     <p class="archive-footnote">FIN DE L'ARCHIVE — ECHO_ROUGE</p>
   </main>
-  <footer class="archive-footer"><div class="container footer-grid">
-    <ul><li>Discord</li><li>GitHub</li><li><a href="../privacy/">Confidentialité</a></li></ul>
-    <p>© <span id="archive-year"></span> echo_rouge</p>
-    <p><a href="/#contact">Contact</a></p>
+  <footer><div class="container footer-grid">
+    <ul><li>Discord</li><li>GitHub</li><li><a href="/privacy/">Confidentialité</a></li></ul>
+    <p>© <span id="year"></span> echo_rouge</p>
+    <p>ARCHIVE 001</p>
   </div></footer>
   <script>
-    document.querySelector('#archive-year').textContent = new Date().getFullYear();
-  </script>
-  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
     const theaterButton = document.querySelector('#theater-toggle');
     theaterButton.addEventListener('click', () => {
       const enabled = document.body.classList.toggle('theater-mode');

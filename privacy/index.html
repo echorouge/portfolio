@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy · echo_rouge</title>
-  <link rel="icon" type="image/png" href="assets/images/icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/images/icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
   <main class="container"><section id="content"></section></main>
@@ -19,10 +19,10 @@
     const [contact, reset, back] = rest.splice(-3);
     document.getElementById('content').innerHTML = `<h1>${title}</h1>${rest.map((line) => `<p>${line}</p><br>`).join('')}
       <p>${contact} <a href="mailto:contact@echo-rouge.com">contact@echo-rouge.com</a></p><br>
-      <button id="reset">${reset}</button> <a href="index.html">${back}</a>`;
+      <button id="reset">${reset}</button> <a href="/">${back}</a>`;
     document.getElementById('reset').addEventListener('click', () => {
       try { localStorage.removeItem('consent'); localStorage.removeItem('language'); } catch {}
-      location.href = 'index.html';
+      location.href = '/';
     });
   </script>
 </body>

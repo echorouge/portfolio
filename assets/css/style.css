@@ -825,9 +825,3 @@ body.theater-mode .archive-video-topbar {
 @media (prefers-reduced-motion: reduce) {
     .archive-page .cinema-bar { animation: none; }
 }
-
-
-/* Archives footer — uses the portfolio's existing footer layout */
-.archive-footer {
-    margin-top: 1rem;
-}
