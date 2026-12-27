@@ -52,6 +52,24 @@
 
     <p class="archive-footnote">FIN DE L'ARCHIVE — ECHO_ROUGE</p>
   </main>
+
+  <footer class="archive-footer">
+    <div class="container archive-footer-inner">
+      <div class="archive-footer-brand">
+        <span class="archive-footer-mark">ECHO_ROUGE</span>
+        <span>Une archive oubliée du portfolio.</span>
+      </div>
+      <nav class="archive-footer-links" aria-label="Liens de pied de page">
+        <a href="/">Accueil</a>
+        <a href="/privacy/">Confidentialité</a>
+        <a href="mailto:contact@echo-rouge.com">Contact</a>
+      </nav>
+      <p class="archive-footer-copy">© <span id="archive-year"></span> echo_rouge · ARCHIVE 001</p>
+    </div>
+  </footer>
+  <script>
+    document.querySelector('#archive-year').textContent = new Date().getFullYear();
+  </script>
   <script>
     const theaterButton = document.querySelector('#theater-toggle');
     theaterButton.addEventListener('click', () => {
