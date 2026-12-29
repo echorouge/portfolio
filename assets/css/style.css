@@ -864,7 +864,10 @@ body.theater-mode .archive-video-topbar {
     background: transparent;
     font: inherit;
     cursor: pointer;
-    transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+    transition:
+        color 180ms ease,
+        border-color 180ms ease,
+        background 180ms ease;
 }
 
 .copyright-switch:hover,
@@ -880,15 +883,35 @@ body.theater-mode .archive-video-topbar {
     transform-origin: center;
 }
 
-.copyright-switch.is-changing .copyright-name {
-    animation: copyright-name-change 420ms cubic-bezier(.2,.75,.25,1);
+/* Animation du changement de nom */
+.copyright-name.is-changing {
+    animation: copyright-name-change 450ms cubic-bezier(.2, .75, .25, 1) both;
 }
 
 @keyframes copyright-name-change {
-    0% { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
-    45% { opacity: 0; transform: translateY(-7px) rotateX(75deg); filter: blur(3px); }
-    55% { opacity: 0; transform: translateY(7px) rotateX(-75deg); filter: blur(3px); }
-    100% { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+        filter: blur(0);
+    }
+
+    45% {
+        opacity: 0;
+        transform: translateY(-7px) rotateX(75deg);
+        filter: blur(3px);
+    }
+
+    55% {
+        opacity: 0;
+        transform: translateY(7px) rotateX(-75deg);
+        filter: blur(3px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+        filter: blur(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
