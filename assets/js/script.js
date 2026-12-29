@@ -265,35 +265,3 @@ $('#refuse').addEventListener('click', () => answerConsent('no'));
 
 // Language detection
 detectLanguage();
-
-// Copyright signature toggle
-const copyrightSwitch = $('#copyright-switch');
-
-if (copyrightSwitch) {
-  const copyrightName = copyrightSwitch.querySelector('.copyright-name');
-  let showingTeam = false;
-
-  if (copyrightName) {
-    copyrightSwitch.addEventListener('click', () => {
-      showingTeam = !showingTeam;
-
-      copyrightName.classList.remove('copyright-animation');
-
-      // Restart the animation.
-      void copyrightName.offsetWidth;
-
-      copyrightName.textContent = showingTeam
-        ? 'JustFastTeam'
-        : 'echo_rouge';
-
-      copyrightName.classList.add('copyright-animation');
-
-      copyrightSwitch.setAttribute(
-        'aria-label',
-        showingTeam
-          ? 'Afficher echo_rouge'
-          : 'Afficher JustFastTeam'
-      );
-    });
-  }
-}
