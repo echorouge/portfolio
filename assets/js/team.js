@@ -2,7 +2,7 @@
 (() => {
 // ===== À CONFIGURER =====
 const CONFIG = {
-  logo: 'https://yt3.ggpht.com/M47-KVDquCPG1njfSw09DPrj9oL4TKnZ5ntVo7V_iIovXnTHO1fTAZ3GiqUElkrlTUzkH0Si=s48-c-k-c0x00ffffff-no-rj',
+  logo: new URL('../images/jft-logo.png', document.currentScript.src).href,
   members: [{ name: 'echo_rouge' }], // { name, role: { fr, en } }
   projects: [], // { name, description: { fr, en }, url }
   technologies: ['HTML', 'CSS', 'JavaScript'],

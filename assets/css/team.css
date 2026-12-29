@@ -4,13 +4,13 @@
 @property --card { syntax: '<color>'; inherits: true; initial-value: #15151d; }
 @property --border { syntax: '<color>'; inherits: true; initial-value: #262630; }
 
-html.jft-on { --violet: #c39bff; --deep: #7b2ff2; --card: #120c22; --border: #2c2048; --hot: #ff5fd2; }
+html.jft-on { --violet: #c39bff; --deep: #7b2ff2; --card: #120c22; --border: #2c2048; --hot: #f79400; }
 html.jft-on body, html.jft-on header { background-color: #07040f; }
 html.jft-morph { transition: --violet 3s, --deep 3s, --card 3s, --border 3s; overflow-x: hidden; }
 html.jft-morph body, html.jft-morph header { transition: background-color 3s, border-color 3s; }
 html::before {
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 3s;
-    background: radial-gradient(60rem 40rem at 90% 0, #7b2ff240, transparent), radial-gradient(40rem 30rem at 0 100%, #ff5fd21f, transparent);
+    background: radial-gradient(60rem 40rem at 90% 0, #7b2ff240, transparent), radial-gradient(40rem 30rem at 0 100%, #f794001c, transparent);
 }
 html.jft-on::before { opacity: 1; }
 html.jft-on body { background-color: transparent; }
@@ -90,3 +90,8 @@ body:not(.jft-view) .jft-only, body.jft-view .p-only, body.jft-view > main:not(#
 }
 @media (max-width: 760px) { body.jft-view header .settings { margin-left: auto; } }
 body.jft-view { overflow-x: clip; }
+/* Logo officiel : lettres sans pastille ronde */
+.jft-logo { width: 3.2rem; aspect-ratio: 640 / 268; border-radius: 0; overflow: visible; }
+.jft-logo.loaded { background: none; }
+.jft-stack .jft-logo { width: 55%; filter: drop-shadow(0 0 24px #f7940066); }
+.jft-flyer { width: 6rem; top: calc(50% - 1.256rem); box-shadow: none; filter: drop-shadow(0 0 30px #f7940088); }
