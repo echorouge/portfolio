@@ -11,8 +11,8 @@ const icons = {
   "SQL": "M12 2c5 0 9 1.3 9 3s-4 3-9 3-9-1.3-9-3 4-3 9-3zM3 8c2 1.5 5.500 2 9 2s7-.500 9-2v4c0 1.700-4 3-9 3s-9-1.300-9-3zM3 15c2 1.500 5.500 2 9 2s7-.500 9-2v4c0 1.700-4 3-9 3s-9-1.300-9-3z"
 };
 
-const languages = ['fr', 'en'];
-const languageNames = { fr: 'Français', en: 'English' };
+const languages = ['fr', 'en', 'de', 'tr'];
+const languageNames = { fr: 'Français', en: 'English', de: 'Deutsch', tr: 'Türkçe' };
 
 const skills = [
   'Java', 'JavaScript', 'TypeScript', 'Python',
@@ -67,7 +67,8 @@ function read(key) {
 const $ = (selector) => document.querySelector(selector);
 
 function t(fr, en) {
-  return language === 'fr' ? fr : en;
+  if (language === 'fr') return fr;
+  return I18N[en]?.[['de', 'tr'].indexOf(language)] ?? en;
 }
 
 function makeButton(label, isPressed, onClick) {
@@ -181,7 +182,10 @@ async function detectLanguage() {
       FR: 'fr',
       MC: 'fr',
       SN: 'fr',
-      CI: 'fr'
+      CI: 'fr',
+      DE: 'de',
+      AT: 'de',
+      TR: 'tr'
     };
 
     setLanguage(byCountry[country] ?? 'en');

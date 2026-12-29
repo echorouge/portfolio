@@ -1,98 +1,92 @@
-/* Portfolio JustFastTeam : angles coupés et inclinaison "vitesse" */
-body.jft-on > header,
-body.jft-on > main,
-body.jft-on > footer,
-.jft[hidden] { display: none; }
+/* JustFastTeam : identité "vitesse". Les couleurs sont enregistrées pour pouvoir se transformer. */
+@property --violet { syntax: '<color>'; inherits: true; initial-value: #a78bfa; }
+@property --deep { syntax: '<color>'; inherits: true; initial-value: #5b3fc4; }
+@property --card { syntax: '<color>'; inherits: true; initial-value: #15151d; }
+@property --border { syntax: '<color>'; inherits: true; initial-value: #262630; }
 
-.jft { animation: page-enter 700ms ease-out; overflow-x: clip; }
-
-.jft-nav a { text-decoration: none; }
-.jft-brand { display: flex; align-items: center; gap: .6rem; font: 700 1rem var(--display); }
-.jft-links, .jft-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-.jft-actions { gap: .5rem; }
-
-.jft-logo {
-    display: inline-grid;
-    place-items: center;
-    position: relative;
-    flex: none;
-    width: 2.25rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--deep);
-    font: 700 .7rem var(--display);
-    color: #fff;
+html.jft-on { --violet: #c39bff; --deep: #7b2ff2; --card: #120c22; --border: #2c2048; --hot: #ff5fd2; }
+html.jft-on body, html.jft-on header { background-color: #07040f; }
+html.jft-morph { transition: --violet 3s, --deep 3s, --card 3s, --border 3s; overflow-x: hidden; }
+html.jft-morph body, html.jft-morph header { transition: background-color 3s, border-color 3s; }
+html::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 3s;
+    background: radial-gradient(60rem 40rem at 90% 0, #7b2ff240, transparent), radial-gradient(40rem 30rem at 0 100%, #ff5fd21f, transparent);
 }
-.jft-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
-.jft-logo.loaded { background: none; }
+html.jft-on::before { opacity: 1; }
+html.jft-on body { background-color: transparent; }
+html.jft-on { background: #07040f; }
+
+body:not(.jft-view) .jft-only, body.jft-view .p-only, body.jft-view > main:not(#jft-main) { display: none !important; }
+
+.jft-brand { display: flex; align-items: center; gap: .6rem; grid-column: 1; grid-row: 1; justify-self: start; }
+@media (min-width: 761px) { body.jft-view #menu, body.jft-view header .settings { grid-row: 1; } body.jft-view header .container { width: min(100% - 2.5rem, 70rem); } }
+
+.jft-logo { display: inline-grid; place-items: center; position: relative; flex: none; width: 2.25rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--deep); color: #fff; font: 700 .7rem var(--display); }
+.jft-logo img { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
 .jft-logo.loaded b { visibility: hidden; }
 .jft-logo.loaded img { opacity: 1; }
+.jft-flyer { position: fixed; z-index: 50; top: calc(50% - 3rem); left: calc(50% - 3rem); width: 6rem; font-size: 1.5rem; box-shadow: 0 0 60px var(--deep); }
 
-.jft-hero { position: relative; isolation: isolate; padding-block: 4rem 5rem; }
-.jft .jft-hero { animation: none; }
-.jft-hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 -50vw 0 62%;
-    transform: skewX(-18deg);
-    background: repeating-linear-gradient(to bottom, rgba(91, 63, 196, .35) 0 14px, transparent 14px 24px);
-    mask-image: linear-gradient(to right, transparent, #000 60%);
-}
-.jft-hero > .jft-logo { width: 4.5rem; font-size: 1.2rem; margin-bottom: 1.5rem; }
-.jft-hero h1 { font-size: clamp(3.5rem, 17vw, 8rem); line-height: .92; color: #fff; }
+#jft-main { width: min(100% - 2.5rem, 70rem); }
+#jft-main section { animation: none; padding-block: 5rem; }
+.jft-hero { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 2rem; min-height: 85svh; }
+.jft-hero h1 { font-size: clamp(4rem, 13vw, 10rem); line-height: .86; color: #fff; margin-bottom: 2rem; }
 .jft-hero h1:focus { outline: none; }
-.jft-hero h1 span { display: block; transform: skewX(-9deg); animation: jft-in 600ms cubic-bezier(.2, .8, .2, 1) both; }
-.jft-hero h1 span:nth-child(2) { margin-left: .5em; color: var(--violet); animation-delay: 90ms; }
-.jft-hero h1 span:nth-child(3) { margin-left: 1em; animation-delay: 180ms; }
-.jft-tagline { font: 700 1.35rem/1.4 var(--display); max-width: 28ch; margin-bottom: .5rem; }
+.jft-hero h1 span { display: block; width: max-content; transform: skewX(-10deg); }
+.jft-hero h1 span:nth-child(2) { margin-left: .45em; color: transparent; background: linear-gradient(90deg, var(--violet), var(--hot, var(--violet))); background-clip: text; }
+.jft-tagline { font: 700 1.4rem/1.4 var(--display); max-width: 26ch; margin-bottom: 1.5rem; }
+.jft-cta { display: inline-block; padding: .9rem 1.8rem; background: var(--deep); text-decoration: none; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.jft-cta:hover { color: #fff; filter: brightness(1.25); }
 
-.jft-cta {
-    display: inline-block;
-    margin-top: 1.5rem;
-    padding: .8rem 1.6rem;
-    background: var(--deep);
-    text-decoration: none;
-    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-}
-.jft-cta:hover { color: #fff; opacity: .85; }
-.jft-cta:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.jft-stack { position: relative; display: grid; place-items: center; aspect-ratio: 1; transform: perspective(900px) rotateY(calc((var(--x, .5) - .5) * 24deg)) rotateX(calc((.5 - var(--y, .5)) * 18deg)); transition: transform 300ms; }
+.jft-stack i { position: absolute; inset: 12%; border: 1px solid var(--violet); background: linear-gradient(135deg, #7b2ff233, transparent); transform: skewX(-14deg); animation: jft-drift 6s ease-in-out infinite alternate; }
+.jft-stack i:nth-child(2) { inset: 20%; animation-delay: -2s; }
+.jft-stack i:nth-child(3) { inset: 28%; border-color: var(--hot); animation-delay: -4s; }
+.jft-stack .jft-logo { width: 6rem; font-size: 1.5rem; }
+@keyframes jft-drift { to { translate: 1.5rem -1rem; } }
 
-.jft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
-.jft article {
-    min-height: 9rem;
-    border: 0;
-    border-left: 3px solid var(--violet);
-    border-radius: 0;
-    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
-}
-.jft article.jft-empty { border-left-color: var(--border); }
-.jft-empty h3 { color: var(--muted); }
-.jft-tech li { padding: .4rem 1rem; background: var(--card); border-bottom: 2px solid var(--deep); font: .9rem var(--mono); }
-.jft-foot { text-align: center; }
+.jft-ticker { overflow: hidden; margin-inline: calc(50% - 50vw); background: var(--deep); transform: rotate(-2deg); }
+.jft-ticker div { display: flex; gap: 2.5rem; width: max-content; padding: .7rem; font: 700 1.3rem var(--display); animation: jft-run 30s linear infinite; }
+@keyframes jft-run { to { translate: -50% 0; } }
 
-.jft-curtain {
-    position: fixed;
-    inset: -40px 0;
-    z-index: 100;
-    display: grid;
-    place-content: center;
-    background: #000 linear-gradient(108deg, transparent 58%, rgba(91, 63, 196, .45) 58% 72%, transparent 72%);
-}
-.jft-curtain .jft-logo { width: 6rem; font-size: 1.6rem; }
-.jft-curtain > * { animation: jft-in 500ms ease-out both; }
-.jft-curtain strong { font: 700 2.5rem var(--display); color: var(--violet); }
+.jft-title { font-size: clamp(2rem, 5vw, 3.5rem); max-width: 16ch; margin-bottom: 2.5rem; }
+.jft-card { position: relative; background: radial-gradient(18rem circle at calc(var(--x, -1) * 100%) calc(var(--y, -1) * 100%), #7b2ff240, transparent), var(--card); border: 1px solid var(--border); transition: opacity 600ms var(--d), translate 600ms var(--d), border-color 200ms, transform 200ms; }
+.jft-card:not(.in), .jft-title:not(.in) { opacity: 0; translate: 0 40px; }
+.jft-title { transition: opacity 600ms, translate 600ms; }
+.jft-card:hover { border-color: var(--violet); transform: translateY(-5px); }
 
-@keyframes jft-in {
-    from { opacity: 0; translate: -40px 0; }
-    to { opacity: 1; translate: 0 0; }
-}
+.jft-roster { display: grid; gap: .75rem; }
+.jft-roster li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem; padding: 1.25rem; }
+.jft-roster li:nth-child(even) { margin-left: 8%; }
+.jft-roster li:nth-child(odd) { margin-right: 8%; }
+.jft-roster p { color: var(--muted); }
+.jft-avatar { width: 3.5rem; aspect-ratio: 1; display: grid; place-items: center; background: var(--deep); font: 700 1.5rem var(--display); transform: skewX(-10deg); }
+
+.jft-bento { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem; }
+#jft-main article { min-height: 14rem; }
+#jft-main article:first-child { grid-row: span 2; }
+#jft-main article:first-child h3 { font-size: 2rem; }
+.jft-code { display: grid; gap: .5rem; margin-bottom: auto; }
+.jft-code i { height: 6px; width: 70%; background: var(--border); transition: width 400ms, background 400ms; }
+.jft-code i:nth-child(even) { width: 40%; margin-left: 1.5rem; }
+.jft-card:hover .jft-code i { width: 55%; background: var(--deep); }
+
+.jft-tech { flex-direction: column; gap: 0; }
+.jft-tech li { padding: 1rem 1.5rem; font: 700 clamp(2rem, 7vw, 4.5rem) var(--display); border-width: 0 0 1px; }
+.jft-band { text-align: center; }
+.jft-band .jft-title { margin-inline: auto; }
 
 @media (max-width: 760px) {
-    .jft-links { order: 3; width: 100%; justify-content: space-between; gap: .5rem; font-size: .75rem; }
+    .jft-hero, .jft-bento { grid-template-columns: minmax(0, 1fr); }
+    .jft-stack { width: min(100%, 18rem); margin-inline: auto; }
+    #jft-main article:first-child { grid-row: auto; }
+    .jft-roster li { grid-template-columns: auto 1fr; margin-inline: 0 !important; }
+    .jft-roster p { grid-column: 2; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-    .jft, .jft * { animation: none !important; }
+    .jft-ticker div, .jft-stack i { animation: none; }
+    .jft-stack { transform: none; }
+    .jft-card:not(.in), .jft-title:not(.in) { opacity: 1; translate: none; }
 }
+@media (max-width: 760px) { body.jft-view header .settings { margin-left: auto; } }
+body.jft-view { overflow-x: clip; }
