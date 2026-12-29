@@ -129,3 +129,23 @@ $('#consent').hidden = read('consent') !== null;
 $('#accept').addEventListener('click', () => answerConsent('yes'));
 $('#refuse').addEventListener('click', () => answerConsent('no'));
 detectLanguage();
+
+// Toggle the footer signature between the personal name and the team name.
+const copyrightSwitch = $('#copyright-switch');
+if (copyrightSwitch) {
+  const copyrightName = copyrightSwitch.querySelector('.copyright-name');
+  let showingTeam = false;
+  copyrightSwitch.addEventListener('click', () => {
+    showingTeam = !showingTeam;
+    copyrightSwitch.classList.remove('is-changing');
+    // Restart the CSS animation on every click.
+    void copyrightSwitch.offsetWidth;
+    copyrightSwitch.classList.add('is-changing');
+    copyrightName.textContent = showingTeam ? 'JustFastTeam' : 'echo_rouge';
+    copyrightSwitch.setAttribute(
+      'aria-label',
+      showingTeam ? 'Afficher le nom personnel' : 'Afficher le nom de l’équipe'
+    );
+    window.setTimeout(() => copyrightSwitch.classList.remove('is-changing'), 450);
+  });
+}
